@@ -29,6 +29,8 @@ Thumbs.db
 # 환경변수·비밀
 .env
 *.local
+# RTSP 계정·IP가 들어 있는 카메라 프리셋 (형식은 rtsp_presets.example.json 참고)
+rtsp_presets.json
 # Runtime-generated files
 streamlit.log
 saved_events/

@@ -553,7 +553,7 @@ with settings_content:
                 # 추가 영역
                 st.markdown("**카메라 등록**")
                 new_name = st.text_input("이름", placeholder="예: 주차장, 골목, 입구", key="new_preset_name")
-                new_url  = st.text_input("RTSP 주소", placeholder="rtsp://admin:1234@IP:554/...", key="new_preset_url")
+                new_url  = st.text_input("RTSP 주소", placeholder="rtsp://아이디:비밀번호@IP:554/...", key="new_preset_url")
                 if st.button("➕ 추가", use_container_width=True, type="primary"):
                     ok, msg = add_preset(new_name, new_url)
                     (st.success if ok else st.error)(msg)

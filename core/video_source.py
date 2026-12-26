@@ -26,7 +26,7 @@ class VideoSource:
     RTSP 또는 로컬 파일을 감싸는 영상 입력 클래스.
 
     사용 예시:
-        src = VideoSource("rtsp://admin:1234@192.168.1.100:554/Streaming/Channels/402")
+        src = VideoSource("rtsp://아이디:비밀번호@IP:554/Streaming/Channels/402")
         src = VideoSource("C:/videos/test.mp4")
     """
 
@@ -185,7 +185,7 @@ def validate_rtsp_url(url: str) -> tuple[bool, str]:
     반환: (유효 여부, 오류 메시지)
 
     올바른 형식 예시:
-        rtsp://admin:1234@192.168.0.100:554/Streaming/Channels/402
+        rtsp://아이디:비밀번호@IP:554/Streaming/Channels/402
     """
     if not url.strip():
         return False, "RTSP 주소를 입력하세요."

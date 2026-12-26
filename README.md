@@ -2,7 +2,7 @@
 2026년 캡스톤 디자인
 AI 기반 사각지대 위험 감지 시스템
 
-도로변 주차 차량으로 인해 시야가 안 보이는 골목이나 노상공영주차장에서, CCTV 영상으로 사람 및 차량을 인식하고 경고로직 ROI 안에 둘 다 있을 때 경고를 띄우는 시스템이다.
+도로변 주차 차량으로 인해 시야가 안 보이는 골목이나 노상공영주차장에서, CCTV 영상으로 사람과 차량을 인식하고, 사람이 ROI(관심 구역) 안에 있으면서 화면에 이동 차량이 함께 잡히면 경고를 띄우는 시스템이다.
 
 
 ## 기능
@@ -10,7 +10,7 @@ AI 기반 사각지대 위험 감지 시스템
 - CCTV 실시간 영상(RTSP) 로딩 또는 로컬 영상 파일 입력
 - YOLOv8로 사람과 차량 인식
 - ROI(관심 구역)를 마우스로 직접 그려서 저장
-- 사람+차량+ROI 동시 존재 → 위험 판정
+- ROI 안의 사람 + 화면 안의 이동 차량 → 위험 판정 (차량은 ROI 밖에 있어도 됨)
 - 위험 시 화면 빨간 테두리, 경고음, 이벤트 저장 (전 5초 + 후 10초 클립)
 - 이벤트 다시보기 페이지 (캘린더 형태로 날짜 선택)
 - CCTV 여러 대를 프리셋으로 등록해두고 토글로 전환
@@ -51,7 +51,7 @@ blind_spot_safety/
 ## 실행 방법
 
 ```
-git clone https://github.com/Mingoon77/SAFE-VIEW.git
+git clone https://github.com/safe-view/SAFE-VIEW.git
 cd SAFE-VIEW
 python -m venv venv
 .\venv\Scripts\activate
@@ -111,7 +111,7 @@ python -c "import torch; print(torch.cuda.is_available())"   # True 가 나와�
 
 `cu126`은 CUDA 버전이며, 설치된 NVIDIA 드라이버가 지원하는 버전을 https://pytorch.org/get-started/locally/ 에서 확인해 고른다. CUDA가 잡히지 않으면 경고 없이 기존처럼 CPU(또는 OpenVINO)로 동작한다.
 
-CCTV를 쓰려면 rtsp_presets.json 파일을 만들어서 RTSP 주소를 등록하면 된다. 형식은 다음과 같다.
+CCTV를 쓰려면 `rtsp_presets.example.json`을 `rtsp_presets.json`으로 복사한 뒤 실제 RTSP 주소로 바꾸면 된다. `rtsp_presets.json`에는 계정 정보가 들어가므로 git에 올리지 않는다(`.gitignore`에 등록됨). 형식은 다음과 같다.
 
 ```json
 [
@@ -122,17 +122,22 @@ CCTV를 쓰려면 rtsp_presets.json 파일을 만들어서 RTSP 주소를 등록
 
 ## 위험 판단 규칙
 
-| 감지 조건 | 위치 | 결과 |
+| 화면에 잡힌 대상 | 사람의 발 위치 | 결과 |
 |----------|------|------|
-| 사람 + 차량 둘 다 | ROI 안 | 위험 |
-| 사람 + 차량 둘 다 | ROI 밖 | 정상 |
+| 사람 + 이동 차량 | ROI 안 | 위험 |
+| 사람 + 이동 차량 | ROI 밖 | 정상 |
+| 사람 + 정지(주차) 차량만 | 무관 | 정상 |
 | 사람만 | 무관 | 정상 |
-| 차량만 | 무관 | 정상 |
+| 차량만 (정지·이동 무관) | - | 정상 |
+
+- ROI 안인지는 사람만 본다. 사람 박스의 아래쪽 가운데(발 위치)가 ROI 중 하나에라도 들어가면 ROI 안이다.
+- 차량은 ROI 안에 없어도 된다. 화면에 이동 차량이 1대라도 있으면 조건을 만족하고, 정지(주차)로 판정된 차량은 제외한다.
+- ROI를 설정하지 않으면 항상 정상으로 처리한다.
 
 
 ## 개발에 AI를 사용한 부분
 
-이번 프로젝트는 Claude(Anthropic의 AI 코딩 어시스턴트)와 GPT(CODEX)를 적극적으로 활용해서 진행하였따.
+이번 프로젝트는 Claude(Anthropic의 AI 코딩 어시스턴트)와 GPT(CODEX)를 적극적으로 활용해서 진행하였다.
 
 AI 활용 업무:
 - 초기 코드 및 구조 생성 (Streamlit 페이지 구성, OpenCV/YOLOv8 연동 코드 등)

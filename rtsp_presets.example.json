@@ -1,0 +1,10 @@
+[
+  {
+    "name": "주차장 입구",
+    "url": "rtsp://아이디:비밀번호@IP:554/Streaming/Channels/101"
+  },
+  {
+    "name": "카메라01",
+    "url": "rtsp://아이디:비밀번호@IP:554/Streaming/Channels/201"
+  }
+]

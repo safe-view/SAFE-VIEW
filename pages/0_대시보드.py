@@ -147,9 +147,10 @@ with st.expander("⚠️ 위험 판단 규칙", expanded=False):
         <tbody>
             <tr><td>아무것도 없음</td><td>🟢 정상</td></tr>
             <tr><td>사람만 있음</td><td>🟢 정상</td></tr>
-            <tr><td>자동차만 있음</td><td>🟢 정상</td></tr>
-            <tr><td>사람 + 자동차, 사람이 ROI 밖에 위치</td><td>🟢 정상</td></tr>
-            <tr><td><strong>사람 + 자동차, 사람이 ROI 안에 위치</strong></td><td>🔴 <strong>위험</strong></td></tr>
+            <tr><td>자동차만 있음 (정지·이동 무관)</td><td>🟢 정상</td></tr>
+            <tr><td>사람 + 이동 차량, 사람이 ROI 밖에 위치</td><td>🟢 정상</td></tr>
+            <tr><td>사람 + 정지(주차) 차량, 사람이 ROI 안에 위치</td><td>🟢 정상</td></tr>
+            <tr><td><strong>사람 + 이동 차량, 사람이 ROI 안에 위치</strong></td><td>🔴 <strong>위험</strong></td></tr>
         </tbody>
     </table>
     """, unsafe_allow_html=True)
